@@ -103,7 +103,7 @@ export const DEFAULT_PARAMS: Params = {
   // 1.05x -> +0.02, 1.02x -> +0.03 (but only 29 coins: too thin for the 6h final).
   snipeMaxAge: 4,
   snipeStake: 100_000_000,
-  snipeMinBuy: 5_000_000,
+  snipeMinBuy: 10_000_000, // every snipe buy must clear the 0.01 SOL round-trip bar
   snipeMinReal: 300_000_000,
   snipeMaxReal: 30_000_000_000,
   snipeMaxDevBuy: 1_000_000_000,
@@ -167,10 +167,14 @@ export const DEFAULT_PARAMS: Params = {
   riderFadeWindow: 15,
   riderFadeNet: 1_000_000_000,
   riderMaxOpen: 5,
-  probeTargetCoins: 25,
-  probeSol: 20_000_000,
+  // Probes are 0.012 SOL: just above the 0.01 SOL round-trip bar, so each one
+  // costs ~0.0004 SOL. Target 22 coins (guardrail needs 20) and start only after
+  // 60% of the window, so they insure the short final window without eating the
+  // edge on a window where the main lanes already fill enough coins.
+  probeTargetCoins: 22,
+  probeSol: 12_000_000,
   probeMaxOpen: 1,
-  probePaceShare: 0.5,
+  probePaceShare: 0.6,
   maxExposure: 6_000_000_000,
   windowSeconds: 21_600,
 };
