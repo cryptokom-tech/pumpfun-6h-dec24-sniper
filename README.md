@@ -5,7 +5,7 @@
 [![reward](https://make.fun/badge/u-bryanphan-pump-fun-6h-paper-sprint-dec-24-476f775b/cryptokom-tech/pumpfun-6h-dec24-sniper/reward.svg)](https://make.fun/c/u-bryanphan-pump-fun-6h-paper-sprint-dec-24-476f775b)
 
 A deterministic paper-trading bot for make.fun's
-[Pump.fun 6H Paper Sprint (Dec 24 Alpha)](https://make.fun/c/u-bryanphan-pump-fun-6h-paper-sprint-dec-24-476f775b)
+[Pump.fun 6H Paper Sprint (Dec 24 Alpha)](https://make.fun/bounty/u-bryanphan-pump-fun-6h-paper-sprint-dec-24-476f775b)
 (`pumpfun-replay` template, `pumpfun-forward-6h`, ranked by `net_pnl`). Paper money
 only; no real funds are traded. 10 SOL paper capital, at most 5 open positions.
 
