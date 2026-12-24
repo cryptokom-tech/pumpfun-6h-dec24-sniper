@@ -97,11 +97,13 @@ export interface Params {
 }
 
 export const DEFAULT_PARAMS: Params = {
-  // Snipe lane: buy only launches that have not run up at all (price still within
-  // 5% of the create price), with a small creator buy and at most 2 early buyers.
-  // Sweeps on the dev window: runup 1.5x -> -0.26 SOL, 1.2x -> -0.08, 1.1x -> -0.01,
-  // 1.05x -> +0.02, 1.02x -> +0.03 (but only 29 coins: too thin for the 6h final).
-  snipeMaxAge: 4,
+  // Snipe lane: DISABLED (snipeMaxAge -1: no coin is ever young enough).
+  // Sweeps showed it is a ~breakeven filler, not a winning lane (snipe-only dev
+  // −0.016 SOL over 22 coins; with the rider lane on it contributes exactly
+  // nothing — rider positions fill all 5 slots). Steve's instruction 2026-12-25:
+  // the bot uses only the winning strategy, so this lane stays off. The code is
+  // kept for the record, as the momentum lane is kept disabled below.
+  snipeMaxAge: -1,
   snipeStake: 100_000_000,
   snipeMinBuy: 10_000_000, // every snipe buy must clear the 0.01 SOL round-trip bar
   snipeMinReal: 300_000_000,

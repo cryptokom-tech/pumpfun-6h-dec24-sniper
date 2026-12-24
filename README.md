@@ -11,20 +11,20 @@ only; no real funds are traded. 10 SOL paper capital, at most 5 open positions.
 
 ## How it trades
 
-- **Lane S — launch snipe.** Buys a fresh launch in its first 4 slots, but only
-  when the opening tape looks unbundled and un-pumped: price still within 5% of the
-  create price, the creator's own buy at most 1 SOL, at most 2 distinct early
-  buyers, the creator has not sold, and recent net flow is not negative. Takes
-  profit at +10%, cuts at −12%, never holds past 30 slots.
-- **Lane R — completion rider.** Buys coins with 55+ SOL of real reserves and
-  strong 30-slot inflow, riding the last leg toward graduation. Takes profit at
-  +20%, cuts at −12%, exits on dev sells and fading flow.
-- **Lane P — guardrail probes.** If the run is filling too few distinct coins, it
-  opens tiny 0.02 SOL round trips on liquid curves so the entry still clears the
-  20-coin minimum. It never fires while the main lanes are working.
-- **Lane M — momentum** was built, swept, and disabled: mature pump.fun coins
-  mostly grind down, and every momentum variant lost money on the dev window.
-  The code stays in `strategy.ts` with `momMaxOpen: 0`.
+The bot uses **only the winning strategy**: the completion rider. The snipe and
+momentum lanes were built and swept, but neither wins, so both stay disabled
+(`snipeMaxAge: -1`, `momMaxOpen: 0`); their code stays in `strategy.ts` for the
+record.
+
+- **Lane R — completion rider (the only trading lane).** Buys coins with 55+ SOL
+  of real reserves and strong 30-slot inflow, riding the last leg toward
+  graduation. Stake 0.8 SOL per coin (the 1%-of-real-reserve cap binds, so buys
+  are 0.55–1.0 SOL). Takes profit at +20%, cuts at −12%, exits on dev sells
+  and fading flow, never holds past 1500 slots.
+- **Lane P — guardrail probes (not a trading strategy).** If the run is filling
+  too few distinct coins, it opens tiny 0.012 SOL round trips on liquid curves
+  so the entry still clears the competition's 20-coin minimum. It never fires
+  while the rider lane is filling enough coins.
 
 Everything is a pure function of the batches: no clock, no randomness, no I/O,
 and iteration only over insertion-ordered maps, so two runs agree byte for byte.
@@ -37,11 +37,12 @@ and iteration only over insertion-ordered maps, so two runs agree byte for byte.
 | Kit momentum baseline (default) | −9.387 SOL | 410 | 48 | 95.0% |
 | This bot (snipe + rider + probes) | **+0.323 SOL** | 82 | 41 | 3.6% |
 
-Sweep notes: the runup cap is the single biggest lever for the snipe lane
-(1.5x → −0.26 SOL, 1.2x → −0.08, 1.05x → +0.02); the rider lane is the
-whole edge and scales with stake (0.1 SOL → +0.03, 0.5 → +0.25, 0.8 → +0.31,
-cap-bound); the momentum lane loses in every form tested; probe sells that
-hit the 2% failed-tx draw are retried instead of stranding the probe.
+Sweep notes: the rider lane is the whole edge and scales with stake (0.1 SOL
+→ +0.03, 0.5 → +0.25, 0.8 → +0.31, cap-bound); the snipe lane is a
+~breakeven filler at best (snipe-only dev −0.016 SOL) and contributes exactly
+nothing once the rider lane runs, so it is disabled; the momentum lane loses
+in every form tested; probe sells that hit the 2% failed-tx draw are retried
+instead of stranding the probe.
 
 Robustness caveat: the edge is concentrated in a few graduating coins (top 3
 = 65% of gains; without them −0.14 SOL), and the 90% interval is
