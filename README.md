@@ -35,7 +35,7 @@ and iteration only over insertion-ordered maps, so two runs agree byte for byte.
 | --- | --- | --- | --- | --- |
 | Kit sniper baseline (default) | −0.490 SOL | 847 | 353 | 5.3% |
 | Kit momentum baseline (default) | −9.387 SOL | 410 | 48 | 95.0% |
-| This bot (snipe + rider + probes) | **+0.025 SOL** | 156 | 78 | 0.7% |
+| This bot (snipe + rider + probes) | **+0.034 SOL** | 82 | 41 | 0.7% |
 
 Sweep notes: the runup cap is the single biggest lever (1.5x → −0.26 SOL,
 1.2x → −0.08, 1.05x → +0.02); the momentum lane loses in every form tested;
