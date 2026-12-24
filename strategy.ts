@@ -151,14 +151,19 @@ export const DEFAULT_PARAMS: Params = {
   momMaxEntries: 2,
   momMaxOpen: 0,
   // Rider lane: near-completion coins (55+ SOL real) with strong inflow.
-  // minReal 55 beat 40/50/60/65 on the dev window; TP 20% / SL 12% beat 8/6 and 30/15.
+  // The 1%-of-reserve cap binds the buy to 0.55-1.0 SOL, so the 0.8 SOL stake
+  // is effectively "as much as the cap allows". Dev: +0.31 SOL at 0.8 (vs +0.03
+  // at 0.1, +0.25 at 0.5); the edge is concentrated in a few graduating coins,
+  // so minReal 45/65/75 all score far worse on this window - the band is the
+  // least robust knob and 55 is kept as the dev-optimal, structurally-plausible
+  // "last leg" band, not as a proven optimum. TP 20% / SL 12% beat 15/12 and 30/15.
   riderMinReal: 55_000_000_000,
   riderMaxReal: 100_000_000_000,
   riderWindow: 30,
   riderMinNet: 500_000_000,
   riderMinUpBps: 200,
   riderMinTrades: 5,
-  riderFirstBuy: 100_000_000,
+  riderFirstBuy: 800_000_000,
   riderMinBuy: 10_000_000,
   riderBuySlippageBps: 1_500,
   riderTpBps: 2_000,
