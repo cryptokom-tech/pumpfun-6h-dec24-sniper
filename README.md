@@ -35,12 +35,19 @@ and iteration only over insertion-ordered maps, so two runs agree byte for byte.
 | --- | --- | --- | --- | --- |
 | Kit sniper baseline (default) | −0.490 SOL | 847 | 353 | 5.3% |
 | Kit momentum baseline (default) | −9.387 SOL | 410 | 48 | 95.0% |
-| This bot (snipe + rider + probes) | **+0.034 SOL** | 82 | 41 | 0.7% |
+| This bot (snipe + rider + probes) | **+0.323 SOL** | 82 | 41 | 3.6% |
 
-Sweep notes: the runup cap is the single biggest lever (1.5x → −0.26 SOL,
-1.2x → −0.08, 1.05x → +0.02); the momentum lane loses in every form tested;
-probe sells that hit the 2% failed-tx draw are retried instead of stranding
-the probe.
+Sweep notes: the runup cap is the single biggest lever for the snipe lane
+(1.5x → −0.26 SOL, 1.2x → −0.08, 1.05x → +0.02); the rider lane is the
+whole edge and scales with stake (0.1 SOL → +0.03, 0.5 → +0.25, 0.8 → +0.31,
+cap-bound); the momentum lane loses in every form tested; probe sells that
+hit the 2% failed-tx draw are retried instead of stranding the probe.
+
+Robustness caveat: the edge is concentrated in a few graduating coins (top 3
+= 65% of gains; without them −0.14 SOL), and the 90% interval is
+−0.20..+0.94 SOL. The 20-copy stress run on the earlier 0.1-SOL config was
+negative on every finished copy, so the dev score leans on this window's
+particular coins; the final 6h window is fresh data.
 
 ## Layout
 
